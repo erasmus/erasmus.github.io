@@ -3,10 +3,14 @@ import { glob } from 'astro/loaders';
 
 const posts = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     date: z.coerce.date(),
     description: z.string(),
+    // Optional social-preview image; replaces the generated card from
+    // src/pages/og/ and is cropped to 1200×630 at build time.
+    ogImage: image().optional(),
+    ogImageAlt: z.string().optional(),
     substackUrl: z.string().url().optional(),
     draft: z.boolean().default(false),
   }),

@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Prose from '../../layouts/Prose.astro';
 
@@ -13,6 +14,11 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+// A post's own preview image wins over the generated card; crop it to the
+// 1200×630 the og:image tags in Base promise.
+const ogImage = post.data.ogImage
+  ? await getImage({ src: post.data.ogImage, width: 1200, height: 630, fit: 'cover', format: 'jpg' })
+  : undefined;
 const dateFmt = post.data.date.toLocaleDateString('en-GB', {
   day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
 });
@@ -20,7 +26,9 @@ const dateFmt = post.data.date.toLocaleDateString('en-GB', {
 <Base
   title={post.data.title}
   description={post.data.description}
-  ogImage={`/og/writing/${post.id}.png`}
+  ogImage={ogImage?.src ?? `/og/writing/${post.id}.png`}
+  ogImageType={ogImage ? 'image/jpeg' : undefined}
+  ogImageAlt={post.data.ogImageAlt}
   ogType="article"
 >
   <article>

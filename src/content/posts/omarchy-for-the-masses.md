@@ -2,6 +2,8 @@
 title: "Omarchy for the Masses"
 date: 2026-10-20
 description: "What it would take for a Linux desktop like Omarchy to reach the technically disinclined — and how an AI design director can open-source taste at scale."
+ogImage: ../../assets/img/omarchy-for-the-masses.jpg
+ogImageAlt: "Rows of draftsmen in white shirts at drawing tables in a vast 1960s drafting room, overlaid with the Omarchy logo."
 ---
 
 Fuelled by the rizz of [David Heinemeier Hansson](https://dhh.dk) and the deep pockets of tech millionaires, Omarchy has arrived on the scene with the explicit mission to expand the circle of Linux beyond its kernel of software savants to a broader congregation of "[the technically inclined](https://learn.omacom.io/3/omacom/81/doctrine)". A worthy pursuit, and an entirely plausible one, chaperoned as we now are by machines of loving grace. The question is whether this open-source OS could find its way into the mainstream, onto the machines and into the lives of the decidedly technically _disinclined_.
