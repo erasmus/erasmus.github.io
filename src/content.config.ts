@@ -32,6 +32,8 @@ const projects = defineCollection({
         summary: z.string(),
         tile: z.enum(['image', 'logo', 'text']),
         image: image().optional(),
+        // Optional artwork behind a logo tile's mark; the logo stays on top.
+        background: image().optional(),
         span: z.enum(['sm', 'md', 'lg', 'xl']).default('sm'),
         // Swings the tile logo like a pendulum shortly after the page loads.
         // Only meaningful for a mark whose pivot matches the one in BentoTile.

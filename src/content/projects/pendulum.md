@@ -1,5 +1,5 @@
 ---
-title: "Launching a blockchain"
+title: "Launching a parachain"
 role: "Head of Product"
 org: "Pendulum"
 domain: "Blockchain"
@@ -7,6 +7,7 @@ summary: "A blockchain network optimised for cross-border payments — from conc
 tile: logo
 image: ../../assets/logos/Pendulum_logo.svg
 logoSwing: true
+background: ../../assets/img/pendulum-sphere-tile.svg
 span: sm
 logos:
   - SDF-logo.svg

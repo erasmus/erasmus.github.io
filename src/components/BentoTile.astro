@@ -3,14 +3,14 @@ import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 interface Props { project: CollectionEntry<'projects'> }
 const { project } = Astro.props;
-const { title, tileTitle, tile, image, span, domain, summary, logoSwing } = project.data;
+const { title, tileTitle, tile, image, span, domain, summary, logoSwing, background } = project.data;
 ---
 <a href={`/projects/${project.id}/`} class={`tile tile-${tile} span-${span}`}>
   {tile === 'image' && image && (
     <Image src={image} alt="" widths={[400, 800, 1200]} sizes="(max-width: 600px) 100vw, 50vw" />
   )}
   {tile === 'logo' && image && (
-    <div class="logo-panel"><Image src={image} alt="" width={120} height={120} class={logoSwing ? 'swing' : undefined} /></div>
+    <div class="logo-panel" style={background ? `background-image: url("${encodeURI(background.src)}")` : undefined}><Image src={image} alt="" width={120} height={120} class={logoSwing ? 'swing' : undefined} /></div>
   )}
   <div class="tile-text">
     <h3>{tileTitle ?? title}</h3>
@@ -29,7 +29,7 @@ const { title, tileTitle, tile, image, span, domain, summary, logoSwing } = proj
   .tile :global(img) { width: 100%; object-fit: cover; flex: 1; min-height: 0; }
   .tile-image :global(img) { transition: transform 400ms ease-out; }
   .tile-image:hover :global(img) { transform: scale(1.04); }
-  .logo-panel { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .logo-panel { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px; background: center / 175% no-repeat content-box border-box; }
   /* Pendulum's own site swings its mark on load: three sweeps between rest and
      -45deg, easing hard at each end so it reads as a weight on a string. Here
      it hangs off hover (and keyboard focus) instead, since the tile can sit
