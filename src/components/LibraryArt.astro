@@ -217,6 +217,31 @@ const OMARCHY = 'M224 71.2 L224 84.7 L220.5 84.7 L220.5 88.1 L217 88.1 L217 91.5
     </g>
   )}
 
+  {art === 'browser' && (
+    <g class="browser">
+      <rect x="50" y="30" width="220" height="140" rx="6" fill="var(--paper)" stroke="currentColor" stroke-width="2" />
+      <path d="M50 54 H270" stroke="currentColor" stroke-width="1.5" />
+      <g fill="currentColor"><circle cx="63" cy="42" r="2.5" /><circle cx="73" cy="42" r="2.5" /><circle cx="83" cy="42" r="2.5" /></g>
+      <rect x="98" y="36" width="158" height="12" rx="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.6" />
+      <g class="layout" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.55">
+        <rect x="64" y="66" width="112" height="14" />
+        <rect x="64" y="88" width="112" height="34" />
+        <rect x="190" y="66" width="66" height="56" />
+        <rect x="64" y="132" width="192" height="26" />
+      </g>
+      <g class="paint">
+        <rect x="64" y="66" width="84" height="14" fill="currentColor" />
+        <g stroke="currentColor" stroke-width="1.5" opacity="0.6">
+          <path d="M64 93 H176 M64 101 H170 M64 109 H176 M64 117 H140" />
+          <path d="M64 138 H256 M64 146 H248 M64 154 H200" />
+        </g>
+        <rect x="190" y="66" width="66" height="56" fill="currentColor" opacity="0.2" />
+        <path d="M190 122 L214 94 L230 110 L240 100 L256 122 Z" fill="currentColor" opacity="0.55" />
+        <circle cx="240" cy="80" r="5" fill="currentColor" opacity="0.55" />
+      </g>
+    </g>
+  )}
+
   {art === 'sunrise' && (
     <g class="sunrise">
       <defs><clipPath id="horizon-clip"><rect x="0" y="0" width="320" height="140" /></clipPath></defs>
@@ -272,6 +297,10 @@ const OMARCHY = 'M224 71.2 L224 84.7 L220.5 84.7 L220.5 88.1 L217 88.1 L217 91.5
 
   .echo { opacity: 0; }
   :global(.book:hover) .echo, :global(.book:focus-visible) .echo { opacity: 0.18; transform: translate(5px, 5px); }
+
+  .paint { opacity: 0; }
+  :global(.book:hover) .paint, :global(.book:focus-visible) .paint { opacity: 1; }
+  :global(.book:hover) .layout, :global(.book:focus-visible) .layout { opacity: 0; }
 
   :global(.book:hover) .sun, :global(.book:focus-visible) .sun { transform: translateY(-14px); }
 

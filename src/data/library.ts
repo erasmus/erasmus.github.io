@@ -13,7 +13,8 @@ export type LibraryArt =
   | 'orbit'
   | 'sea-power'
   | 'sunrise'
-  | 'omarchy';
+  | 'omarchy'
+  | 'browser';
 
 export interface Bookmark {
   title: string;
@@ -92,6 +93,13 @@ export const LIBRARY: Shelf[] = [
         url: 'https://omarchy.org/',
         note: 'The most fun Linux will ever be. Agentic-first OS.',
         art: 'omarchy',
+      },
+      {
+        title: 'Web Browser Engineering',
+        by: 'Pavel Panchekha & Chris Harrelson',
+        url: 'https://browser.engineering',
+        note: 'How a browser actually works, learned by building one: from networking to JavaScript in a couple thousand lines of Python.',
+        art: 'browser',
       },
     ],
   },
